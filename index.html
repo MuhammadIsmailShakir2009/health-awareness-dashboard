@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthTrack - Wellness Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>HealthTrack</span>
+                    </div>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your wellness dashboard</p>
+                    <form>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="Email address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Sign In</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signupForm" class="auth-form">
+                    <h2>Create Account</h2>
+                    <p>Start your wellness journey today</p>
+                    <form>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="Full name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="Email address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Account</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="switchToLogin()">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                   <img  class="user-avatar" src="./image.png" alt="" srcset="">
+                    <span>HealthTrack</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active">Dashboard</a>
+                    <a href="#" class="nav-item">Analytics</a>
+                    <a href="#" class="nav-item">Goals</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button id="languageToggle" class="btn-secondary">
+                    <i class="fas fa-language"></i>
+                    <span id="langText">EN</span>
+                </button>
+                <button id="themeToggle" class="btn-secondary">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <img src="data:image/png;base64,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" alt="User" class="user-avatar">
+                    <button onclick="logout()" class="btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+         
+        <main class="main-content">
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3 data-en="Water Intake" data-ur="پانی کا استعمال">Water Intake</h3>
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span id="waterCount">0</span>
+                        <span class="unit" data-en="glasses" data-ur="گلاس">glasses</span>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div id="waterProgress" class="progress-fill"></div>
+                        </div>
+                        <span class="progress-text">
+                            <span data-en="Goal: 8 glasses" data-ur="ہدف: 8 گلاس">Goal: 8 glasses</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3 data-en="Current Streak" data-ur="موجودہ سلسلہ">Current Streak</h3>
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-value">
+                        <span id="streakCount">0</span>
+                        <span class="unit" data-en="days" data-ur="دن">days</span>
+                    </div>
+                    <div class="streak-indicator">
+                        <span id="streakText" data-en="Keep it up!" data-ur="جاری رکھیں!">Keep it up!</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <h3 data-en="Today's Progress" data-ur="آج کی پیش قدمی">Today's Progress</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="progress-circle">
+                        <svg class="progress-ring" width="80" height="80">
+                            <circle class="progress-ring-circle" cx="40" cy="40" r="30"></circle>
+                        </svg>
+                        <span class="progress-percentage">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water Intake Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 data-en="Water Intake Tracker" data-ur="پانی کے استعمال کا ٹریکر">Water Intake Tracker</h2>
+                    <div class="water-controls">
+                        <button id="addWaterBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            <span data-en="Add Glass" data-ur="گلاس شامل کریں">Add Glass</span>
+                        </button>
+                        <button id="resetWaterBtn" class="btn-secondary">
+                            <i class="fas fa-undo"></i>
+                            <span data-en="Reset" data-ur="ری سیٹ">Reset</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="water-visualization">
+                    <div class="glasses-container" id="glassesContainer">
+                        <!-- Water glasses will be generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Habits Section -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 data-en="Daily Habits" data-ur="روزانہ کی عادات">Daily Habits</h2>
+                </div>
+                <div class="habits-grid">
+                    <div class="habit-card" data-habit="sleep">
+                        <div class="habit-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div class="habit-info">
+                            <h3 data-en="Sleep" data-ur="نیند">Sleep</h3>
+                            <p data-en="8 hours target" data-ur="8 گھنٹے کا ہدف">8 hours target</p>
+                        </div>
+                        <div class="habit-status">
+                            <input type="checkbox" class="habit-checkbox">
+                        </div>
+                    </div>
+
+                    <div class="habit-card" data-habit="exercise">
+                        <div class="habit-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="habit-info">
+                            <h3 data-en="Exercise" data-ur="ورزش">Exercise</h3>
+                            <p data-en="30 min workout" data-ur="30 منٹ ورزش">30 min workout</p>
+                        </div>
+                        <div class="habit-status">
+                            <input type="checkbox" class="habit-checkbox">
+                        </div>
+                    </div>
+
+                    <div class="habit-card" data-habit="meditation">
+                        <div class="habit-icon">
+                            <i class="fas fa-om"></i>
+                        </div>
+                        <div class="habit-info">
+                            <h3 data-en="Meditation" data-ur="مراقبہ">Meditation</h3>
+                            <p data-en="10 min mindfulness" data-ur="10 منٹ ذہن سازی">10 min mindfulness</p>
+                        </div>
+                        <div class="habit-status">
+                            <input type="checkbox" class="habit-checkbox">
+                        </div>
+                    </div>
+
+                    <div class="habit-card" data-habit="reading">
+                        <div class="habit-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="habit-info">
+                            <h3 data-en="Reading" data-ur="مطالعہ">Reading</h3>
+                            <p data-en="20 pages daily" data-ur="روزانہ 20 صفحات">20 pages daily</p>
+                        </div>
+                        <div class="habit-status">
+                            <input type="checkbox" class="habit-checkbox">
+                        </div>
+                    </div>
+
+                    <div class="habit-card" data-habit="screentime">
+                        <div class="habit-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="habit-info">
+                            <h3 data-en="Screen Time" data-ur="اسکرین ٹائم">Screen Time</h3>
+                            <p data-en="< 2 hours limit" data-ur="< 2 گھنٹے کی حد">< 2 hours limit</p>
+                        </div>
+                        <div class="habit-status">
+                            <input type="checkbox" class="habit-checkbox">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>HealthTrack</span>
+                    </div>
+                    <p data-en="Your wellness companion" data-ur="آپ کا صحت کا ساتھی">Your wellness companion</p>
+                </div>
+                <div class="footer-right">
+                    <div class="university-logo">
+                        <i class="fas fa-university"></i>
+                        <span data-en="University of Health Sciences" data-ur="یونیورسٹی آف ہیلتھ سائنسز">Dow University of Health Sciences</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HealthTrack. <span data-en="All rights reserved." data-ur="تمام حقوق محفوظ ہیں۔">All rights reserved.</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Water Reminder Notification -->
+    <div id="waterReminder" class="notification hidden">
+        <div class="notification-content">
+            <i class="fas fa-tint"></i>
+            <span data-en="Time to drink water! Stay hydrated!" data-ur="پانی پینے کا وقت! ہائیڈریٹ رہیں!">Time to drink water! Stay hydrated!</span>
+            <button onclick="dismissReminder()" class="btn-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
